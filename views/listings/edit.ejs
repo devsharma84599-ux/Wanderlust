@@ -1,0 +1,234 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-3">
+    <div class="row justify-content-center">
+        <div class="new-edit-form-inp">
+
+            <form
+                action="/listings/<%= listing._id %>?_method=PUT"
+                method="POST"
+                novalidate
+                class="needs-validation"
+                enctype="multipart/form-data"
+            >
+
+                <h3>Edit this Listing</h3>
+
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input
+                        type="text"
+                        name="listing[title]"
+                        class="form-control"
+                        id="title"
+                        placeholder="Enter title"
+                        required
+                        value="<%= listing.title %>"
+                    >
+                    <div class="invalid-feedback">
+                        Please enter a valid title.
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea
+                        name="listing[description]"
+                        class="form-control"
+                        id="description"
+                        rows="5"
+                        placeholder="Enter description"
+                        required
+                    ><%= listing.description %></textarea>
+                    <div class="invalid-feedback">
+                        Please enter a short description.
+                    </div>
+                </div>
+
+                <!-- Original Image -->
+                <div class="mb-3">
+                    <label class="form-label">Original Listing Image</label>
+                    <br>
+                    <img
+                        src="<%= listing.image.url %>"
+                        alt="Current listing image"
+                        style="width: 200px; border-radius: 1rem;"
+                    >
+                </div>
+
+                <!-- Upload New Image -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">
+                        Upload New Image
+                    </label>
+                    <input
+                        name="listing[image]"
+                        type="file"
+                        class="form-control"
+                        id="image"
+                        accept="image/*"
+                    >
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label class="form-label">Choose Category</label>
+
+                    <div class="row">
+
+                        <!-- First Column -->
+                        <div class="col-md-6">
+
+                            <% const categories1 = [
+                                ["Rooms", "fa-bed"],
+                                ["Iconic-Cities", "fa-mountain-city"],
+                                ["Mountains", "fa-mountain-sun"],
+                                ["Castles", "fa-fort-awesome"],
+                                ["Boat", "fa-sailboat"],
+                                ["Ski-in/out", "fa-person-snowboarding"],
+                                ["Apartment", "fa-building"],
+                                ["New", "fa-key"],
+                                ["Woodlands", "fa-tree"],
+                                ["Lake", "fa-water"]
+                            ]; %>
+
+                            <% categories1.forEach(([category, icon]) => { %>
+
+                                <div class="form-check mb-3">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        id="<%= category %>"
+                                        name="listing[category]"
+                                        value="<%= category %>"
+                                        required
+                                        <%= listing.category === category ? "checked" : "" %>
+                                    >
+
+                                    <label
+                                        class="form-check-label d-flex align-items-center"
+                                        for="<%= category %>"
+                                    >
+                                        <i class="fa-solid <%= icon %> me-2"></i>
+                                        <%= category.replace(/-/g, " ") %>
+                                    </label>
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                        <!-- Second Column -->
+                        <div class="col-md-6">
+
+                            <% const categories2 = [
+                                ["Amazing-Pools", "fa-person-swimming"],
+                                ["Cabins", "fa-house"],
+                                ["Camping", "fa-campground"],
+                                ["Farm", "fa-cow"],
+                                ["Arctic", "fa-snowflake"],
+                                ["Beach", "fa-umbrella-beach"],
+                                ["Countryside", "fa-house-chimney-window"],
+                                ["Bed-and-Breakfasts", "fa-mug-hot"],
+                                ["Campsite", "fa-tents"],
+                                ["Historical-Homes", "fa-landmark"]
+                            ]; %>
+
+                            <% categories2.forEach(([category, icon]) => { %>
+
+                                <div class="form-check mb-3">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        id="<%= category %>"
+                                        name="listing[category]"
+                                        value="<%= category %>"
+                                        required
+                                        <%= listing.category === category ? "checked" : "" %>
+                                    >
+
+                                    <label
+                                        class="form-check-label d-flex align-items-center"
+                                        for="<%= category %>"
+                                    >
+                                        <i class="fa-solid <%= icon %> me-2"></i>
+                                        <%= category.replace(/-/g, " ") %>
+                                    </label>
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Price and Location -->
+                <div class="row">
+
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input
+                            type="number"
+                            name="listing[price]"
+                            id="price"
+                            class="form-control"
+                            placeholder="Enter price"
+                            required
+                            value="<%= listing.price %>"
+                        >
+                        <div class="invalid-feedback">
+                            Price should be valid.
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-md-8">
+                        <label for="location" class="form-label">Location</label>
+                        <input
+                            type="text"
+                            name="listing[location]"
+                            id="location"
+                            class="form-control"
+                            placeholder="Enter location"
+                            required
+                            value="<%= listing.location %>"
+                        >
+                        <div class="invalid-feedback">
+                            Location should be valid.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Country -->
+                <div class="mb-3">
+                    <label for="country" class="form-label">Country</label>
+                    <input
+                        type="text"
+                        name="listing[country]"
+                        id="country"
+                        class="form-control"
+                        placeholder="Enter country"
+                        required
+                        value="<%= listing.country %>"
+                    >
+                    <div class="invalid-feedback">
+                        Country should be valid.
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-dark edit-btn mt-3">
+                    Confirm Changes
+                </button>
+
+                <br><br>
+
+            </form>
+
+        </div>
+    </div>
+</div>

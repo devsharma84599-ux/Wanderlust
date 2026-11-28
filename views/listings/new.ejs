@@ -1,0 +1,308 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-3">
+    <div class="row justify-content-center">
+        <div class="new-edit-form-inp">
+
+            <form action="/listings" method="POST" novalidate
+                class="needs-validation" enctype="multipart/form-data">
+
+                <h3>Create a New Listing</h3>
+
+                <!-- TITLE -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="listing[title]"
+                        id="title"
+                        placeholder="Enter a Catchy Title"
+                        required
+                    >
+                    <div class="valid-feedback">Title looks good!</div>
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea
+                        name="listing[description]"
+                        id="description"
+                        cols="30"
+                        rows="5"
+                        placeholder="Enter description"
+                        class="form-control"
+                        required
+                    ></textarea>
+                    <div class="invalid-feedback">
+                        Please enter a short description
+                    </div>
+                </div>
+
+                <!-- IMAGE -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Listing Image</label>
+                    <input
+                        type="file"
+                        name="listing[image]"
+                        id="image"
+                        class="form-control"
+                        accept="image/*"
+                        required
+                    >
+                    <div class="invalid-feedback">
+                        Please select image to upload
+                    </div>
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="mb-3">
+
+                    <label class="form-label">Choose Category</label>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="rooms" name="listing[category]" value="Rooms" required>
+                                <label class="form-check-label" for="rooms"><i class="fa-solid fa-bed me-2"></i> Rooms</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="iconic-cities" name="listing[category]" value="Iconic Cities">
+                                <label class="form-check-label" for="iconic-cities"><i class="fa-solid fa-mountain-city me-2"></i> Iconic Cities</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="trending" name="listing[category]" value="Trending">
+                                <label class="form-check-label" for="trending"><i class="fa-solid fa-fire me-2"></i> Trending</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="mountains" name="listing[category]" value="Mountains">
+                                <label class="form-check-label" for="mountains"><i class="fa-solid fa-mountain-sun me-2"></i> Mountains</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="castles" name="listing[category]" value="Castles">
+                                <label class="form-check-label" for="castles"><i class="fa-solid fa-fort-awesome me-2"></i> Castles</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="amazing-pools" name="listing[category]" value="Amazing Pools">
+                                <label class="form-check-label" for="amazing-pools"><i class="fa-solid fa-person-swimming me-2"></i> Amazing Pools</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="camping" name="listing[category]" value="Camping">
+                                <label class="form-check-label" for="camping"><i class="fa-solid fa-campground me-2"></i> Camping</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="farm" name="listing[category]" value="Farm">
+                                <label class="form-check-label" for="farm"><i class="fa-solid fa-cow me-2"></i> Farm</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="arctic" name="listing[category]" value="Arctic">
+                                <label class="form-check-label" for="arctic"><i class="fa-solid fa-snowflake me-2"></i> Arctic</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="beach" name="listing[category]" value="Beach">
+                                <label class="form-check-label" for="beach"><i class="fa-solid fa-umbrella-beach me-2"></i> Beach</label>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="boat" name="listing[category]" value="Boat">
+                                <label class="form-check-label" for="boat"><i class="fa-solid fa-sailboat me-2"></i> Boat</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="ski-in-out" name="listing[category]" value="Ski-in-out">
+                                <label class="form-check-label" for="ski-in-out"><i class="fa-solid fa-person-snowboarding me-2"></i> Ski-in-out</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="apartment" name="listing[category]" value="Apartment">
+                                <label class="form-check-label" for="apartment"><i class="fa-solid fa-building me-2"></i> Apartment</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="new" name="listing[category]" value="New">
+                                <label class="form-check-label" for="new"><i class="fa-solid fa-key me-2"></i> New</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="woodlands" name="listing[category]" value="Woodlands">
+                                <label class="form-check-label" for="woodlands"><i class="fa-solid fa-tree-city me-2"></i> Woodlands</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="lake" name="listing[category]" value="Lake">
+                                <label class="form-check-label" for="lake"><i class="fa-solid fa-water me-2"></i> Lake</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="cabins" name="listing[category]" value="Cabins">
+                                <label class="form-check-label" for="cabins"><i class="fa-solid fa-house me-2"></i> Cabins</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="countryside" name="listing[category]" value="Countryside">
+                                <label class="form-check-label" for="countryside"><i class="fa-solid fa-house-chimney-window me-2"></i> Countryside</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="bed-and-breakfasts" name="listing[category]" value="Bed-and-Breakfasts">
+                                <label class="form-check-label" for="bed-and-breakfasts"><i class="fa-solid fa-mug-hot me-2"></i> Bed & Breakfasts</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="campsite" name="listing[category]" value="Campsite">
+                                <label class="form-check-label" for="campsite"><i class="fa-solid fa-tents me-2"></i> Campsite</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" id="historical-homes" name="listing[category]" value="Historical-Homes">
+                                <label class="form-check-label" for="historical-homes"><i class="fa-solid fa-landmark me-2"></i> Historical Homes</label>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRICE -->
+                <div class="mb-3">
+                    <label for="price" class="form-label">Price</label>
+                    <input
+                        type="number"
+                        placeholder="Enter price"
+                        class="form-control"
+                        name="listing[price]"
+                        id="price"
+                        min="0"
+                        required
+                    >
+                    <div class="invalid-feedback">Price should be valid</div>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input
+                        type="text"
+                        name="listing[location]"
+                        id="location"
+                        class="form-control"
+                        placeholder="Enter location"
+                        required
+                    >
+                    <div class="invalid-feedback">Location should be valid</div>
+                </div>
+
+                <!-- COUNTRY -->
+                <div class="mb-3">
+                    <label for="country" class="form-label">Country</label>
+                    <input
+                        type="text"
+                        name="listing[country]"
+                        id="country"
+                        class="form-control"
+                        placeholder="Enter country"
+                        required
+                    >
+                    <div class="invalid-feedback">Country Name should be valid</div>
+                </div>
+
+                <!-- MAP LOCATION SEARCH -->
+                <hr>
+
+                <h5>Select Listing Location on Map</h5>
+
+                <div class="map-search mb-3">
+                    <input
+                        type="text"
+                        id="locationInput"
+                        class="form-control"
+                        placeholder="Search city or location"
+                    >
+
+                    <button
+                        type="button"
+                        id="searchLocation"
+                        class="btn btn-dark"
+                    >
+                        Search
+                    </button>
+                </div>
+
+                <!-- HIDDEN COORDINATES -->
+                <input type="hidden" name="listing[longitude]" id="longitude">
+                <input type="hidden" name="listing[latitude]" id="latitude">
+
+                <!-- MAP -->
+                <div id="map"></div>
+
+                <p id="locationResult" class="text-muted mt-2"></p>
+
+                <!-- SUBMIT -->
+                <button type="submit" class="btn btn-dark add-btn mt-3">
+                    Add
+                </button>
+
+                <br><br>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MAPLIBRE CSS -->
+<link
+    href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+    rel="stylesheet"
+/>
+
+
+<!-- MAP CSS -->
+<style>
+    #map {
+        width: 100%;
+        height: 400px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+
+    .map-search {
+        display: flex;
+        gap: 10px;
+    }
+
+    .map-search input {
+        flex: 1;
+    }
+</style>
+
+
+<!-- MAPLIBRE JS -->
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+
+
+<!-- MAPTILER TOKEN -->
+<script>
+    const mapToken = "<%= process.env.MAPTILER_API_KEY %>";
+</script>
+
+
+<!-- MAP JS -->
+<script src="/js/map.js"></script>
